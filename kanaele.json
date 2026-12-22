@@ -1,0 +1,354 @@
+{
+ "kanaele": [
+  {
+   "id": "sog",
+   "name": "Soldier of God",
+   "plattform": "YouTube",
+   "link": "https://youtube.com/@elianocucinellagymconntent",
+   "yt": "UCQFwtx6H8IEf8DnOKgzVWsA",
+   "follower": 117,
+   "views": 59924,
+   "beitraege": 108,
+   "ziel": 500,
+   "stand": "2026-12-22T12:47:00+00:00",
+   "verlauf": [
+    [
+     "2026-11-22",
+     46678,
+     108
+    ],
+    [
+     "2026-11-23",
+     46679,
+     108
+    ],
+    [
+     "2026-11-24",
+     46729,
+     109
+    ],
+    [
+     "2026-11-25",
+     47998,
+     109
+    ],
+    [
+     "2026-11-26",
+     48233,
+     109
+    ],
+    [
+     "2026-11-27",
+     48425,
+     109
+    ],
+    [
+     "2026-11-28",
+     48432,
+     110
+    ],
+    [
+     "2026-11-29",
+     48438,
+     110
+    ],
+    [
+     "2026-11-30",
+     49215,
+     110
+    ],
+    [
+     "2026-12-01",
+     49380,
+     111
+    ],
+    [
+     "2026-12-02",
+     49394,
+     112
+    ],
+    [
+     "2026-12-03",
+     50472,
+     112
+    ],
+    [
+     "2026-12-04",
+     50689,
+     112
+    ],
+    [
+     "2026-12-05",
+     50670,
+     112
+    ],
+    [
+     "2026-12-06",
+     50671,
+     112
+    ],
+    [
+     "2026-12-07",
+     50719,
+     113
+    ],
+    [
+     "2026-12-08",
+     50749,
+     115
+    ],
+    [
+     "2026-12-09",
+     50769,
+     114
+    ],
+    [
+     "2026-12-10",
+     50774,
+     114
+    ],
+    [
+     "2026-12-11",
+     50782,
+     114
+    ],
+    [
+     "2026-12-12",
+     50785,
+     114
+    ],
+    [
+     "2026-12-13",
+     50804,
+     113
+    ],
+    [
+     "2026-12-14",
+     50808,
+     113
+    ],
+    [
+     "2026-12-15",
+     50808,
+     113
+    ],
+    [
+     "2026-12-16",
+     52028,
+     113
+    ],
+    [
+     "2026-12-17",
+     53280,
+     113
+    ],
+    [
+     "2026-12-18",
+     54130,
+     113
+    ],
+    [
+     "2026-12-19",
+     54262,
+     113
+    ],
+    [
+     "2026-12-20",
+     55872,
+     114
+    ],
+    [
+     "2026-12-21",
+     57664,
+     117
+    ],
+    [
+     "2026-12-22",
+     59924,
+     117
+    ]
+   ]
+  },
+  {
+   "id": "ki",
+   "name": "KI City Stories",
+   "plattform": "YouTube",
+   "link": "https://youtube.com/@kistories-p3z",
+   "yt": "UCgTQTtdz8ZzwI7ZWUYXJHEw",
+   "follower": 58,
+   "views": 33130,
+   "beitraege": 48,
+   "stand": "2026-12-22T12:47:00+00:00",
+   "verlauf": [
+    [
+     "2026-12-22",
+     33130,
+     58
+    ]
+   ]
+  },
+  {
+   "id": "main",
+   "name": "@eliano527",
+   "plattform": "Instagram",
+   "link": "https://www.instagram.com/eliano527/",
+   "follower": 209,
+   "beitraege": 272,
+   "stand": "2026-12-22T12:47:00+00:00"
+  },
+  {
+   "id": "faith",
+   "name": "@faith_aesthetic_gymbrand",
+   "plattform": "Instagram",
+   "link": "https://www.instagram.com/faith_aesthetic_gymbrand/",
+   "follower": 55,
+   "views30": 2487,
+   "reichweite30": 1193,
+   "beitraege": 56,
+   "stand": "2026-12-22T12:47:00+00:00"
+  },
+  {
+   "id": "nexora",
+   "name": "@nexorasystems.solingen",
+   "plattform": "Instagram",
+   "link": "https://www.instagram.com/nexorasystems.solingen/",
+   "follower": 1,
+   "views30": 683,
+   "reichweite30": 597,
+   "beitraege": 35,
+   "stand": "2026-12-22T12:47:00+00:00"
+  }
+ ],
+ "uploads": [
+  {
+   "id": "nexora",
+   "name": "Nexora",
+   "was": "Reel",
+   "rhythmus": "täglich 18:00",
+   "status": "laeuft",
+   "termine": [
+    "2026-12-22T18:00:00+01:00"
+   ],
+   "quelle": "vidIQ, 22.12.",
+   "bereit": [
+    "2026-12-23T18:00:00+01:00",
+    "2026-12-24T18:00:00+01:00",
+    "2026-12-25T18:00:00+01:00",
+    "2026-12-26T18:00:00+01:00",
+    "2026-12-27T18:00:00+01:00",
+    "2026-12-28T18:00:00+01:00",
+    "2026-12-29T18:00:00+01:00"
+   ]
+  },
+  {
+   "id": "ki",
+   "name": "KI City Stories",
+   "was": "Folge",
+   "rhythmus": "täglich 15:00 und 19:00",
+   "status": "laeuft",
+   "termine": [
+    "2026-12-22T15:00:00+01:00",
+    "2026-12-22T19:00:00+01:00",
+    "2026-12-23T15:00:00+01:00",
+    "2026-12-23T19:00:00+01:00",
+    "2026-12-24T15:00:00+01:00",
+    "2026-12-24T19:00:00+01:00",
+    "2026-12-25T15:00:00+01:00",
+    "2026-12-25T19:00:00+01:00"
+   ],
+   "quelle": "dein Upload-Plan"
+  },
+  {
+   "id": "sog",
+   "name": "Soldier of God",
+   "was": "Short",
+   "rhythmus": "2 Shorts pro Tag",
+   "status": "offen",
+   "termine": [],
+   "quelle": "Termine liegen auf dem PC"
+  },
+  {
+   "id": "faith",
+   "name": "Faith_Aesthetic",
+   "was": "Reel",
+   "rhythmus": "Neustart im Januar",
+   "status": "pause",
+   "termine": [],
+   "quelle": "pausiert"
+  }
+ ],
+ "reels": [
+  {
+   "nr": 36,
+   "kanal": "nexora",
+   "konto": "Nexora",
+   "zeit": "2026-12-22T18:00:00+01:00",
+   "reihe": "Lokal sichtbar",
+   "thema": "Automatische Bestätigung",
+   "caption": "Ist schon eingeplant, hier ist nichts mehr zu tun."
+  },
+  {
+   "nr": 37,
+   "kanal": "nexora",
+   "konto": "Nexora",
+   "zeit": "2026-12-23T18:00:00+01:00",
+   "reihe": "Reihe E: Alltag im Betrieb",
+   "thema": "Feiertage",
+   "caption": "Über Weihnachten geschlossen, aber online steht „geöffnet“? Einmal ändern, und Website, Google und Social Media zeigen dasselbe. Hast du deine Zeiten schon geprüft? (Demo-Beispiel)\n#öffnungszeiten #betriebsferien #handwerk #kleinunternehmen #nexorasystems"
+  },
+  {
+   "nr": 38,
+   "kanal": "nexora",
+   "konto": "Nexora",
+   "zeit": "2026-12-24T18:00:00+01:00",
+   "reihe": "Reihe E: Alltag im Betrieb",
+   "thema": "Angebote",
+   "caption": "Angebot raus, und dann Funkstille? Ein fester Ablauf bereitet nach drei Tagen eine freundliche Erinnerung vor. Du gibst nur noch frei. (Demo-Beispiel)\n#angebote #handwerk #automatisierung #kleinunternehmen #nexorasystems"
+  },
+  {
+   "nr": 39,
+   "kanal": "nexora",
+   "konto": "Nexora",
+   "zeit": "2026-12-25T18:00:00+01:00",
+   "reihe": "Reihe E: Alltag im Betrieb",
+   "thema": "Bewerbung",
+   "caption": "14 Pflichtfelder am Handy? Es geht auch mit drei Fragen und ohne Lebenslauf. Du rufst einfach zurück. (Demo-Beispiel)\n#mitarbeiterfinden #handwerk #bewerbung #ausbildung #nexorasystems"
+  },
+  {
+   "nr": 40,
+   "kanal": "nexora",
+   "konto": "Nexora",
+   "zeit": "2026-12-26T18:00:00+01:00",
+   "reihe": "Reihe E: Alltag im Betrieb",
+   "thema": "Erreichbar",
+   "caption": "Du stehst auf der Leiter, das Handy klingelt. Nach einem verpassten Anruf geht automatisch eine Nachricht raus, und du rufst zurück, wenn es passt. (Demo-Beispiel)\n#handwerk #erreichbarkeit #kundenservice #automatisierung #nexorasystems"
+  },
+  {
+   "nr": 41,
+   "kanal": "nexora",
+   "konto": "Nexora",
+   "zeit": "2026-12-27T18:00:00+01:00",
+   "reihe": "Reihe E: Alltag im Betrieb",
+   "thema": "Redesign",
+   "caption": "Gleicher Betrieb, gleicher Inhalt. Welcher Seite würdest du vertrauen? Schreib A für alt oder B für neu. (Demo-Beispiel)\n#webdesign #vorhernachher #websiteredesign #handwerk #nexorasystems"
+  },
+  {
+   "nr": 42,
+   "kanal": "nexora",
+   "konto": "Nexora",
+   "zeit": "2026-12-28T18:00:00+01:00",
+   "reihe": "Reihe E: Alltag im Betrieb",
+   "thema": "Selbsttest",
+   "caption": "Öffne deine Website am Handy und zähl bis drei. Siehst du, was du machst, wo du bist und wie man dich anruft? Speicher dir den Test.\n#websitecheck #webdesign #selbstständig #kleinunternehmen #nexorasystems"
+  },
+  {
+   "nr": 43,
+   "kanal": "nexora",
+   "konto": "Nexora",
+   "zeit": "2026-12-29T18:00:00+01:00",
+   "reihe": "Reihe E: Alltag im Betrieb",
+   "thema": "Zeit",
+   "caption": "20 Minuten am Tag sind 80 Stunden im Jahr (5 Tage, 48 Wochen). Welche Aufgabe würdest du als Erstes abgeben? (Beispielrechnung)\n#zeitmanagement #automatisierung #büroalltag #selbstständig #nexorasystems"
+  }
+ ]
+}
