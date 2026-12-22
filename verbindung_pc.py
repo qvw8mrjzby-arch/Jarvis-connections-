@@ -65,8 +65,33 @@ def beantworten(l, frage):
         l.db(f"jarvis_post?id=eq.{frage['id']}", {"status": "fehler"}, "PATCH")
 
 
+def leitung_schreiben(gesendet, geraete):
+    """Sagt dem Brain-Kern im HUD, ob Handy und iPad verbunden sind und wie viel an sie ging (nur Zahlen, keine Inhalte)."""
+    ziel = HIER.parent / "modules"
+    if not ziel.is_dir():
+        return
+    d = {"zeit": jetzt(), "geraete": {g: {"zeit": z, "gesendet": gesendet.get(g, 0)} for g, z in geraete.items()}}
+    tmp = ziel / "leitung-stand.tmp"; tmp.write_text(json.dumps(d), encoding="utf-8"); tmp.replace(ziel / "leitung-stand.js")
+
+
+def hud_meldungen():
+    """Die letzten Meldungen aus dem Agenten-Terminal des HUD, damit das Handy sieht, was Jarvis gerade macht."""
+    with urllib.request.urlopen("http://127.0.0.1:8650/agent/state?since=0", timeout=4) as a:
+        ereignisse = json.load(a).get("events") or []
+    letzte = {}
+    for e in ereignisse:
+        if e.get("status") in ("denkt", "arbeitet", "fertig", "fehler") and e.get("text"):
+            letzte[e["agent"]] = {"agent": e["agent"], "status": e["status"], "text": str(e["text"])[:160], "pct": e.get("pct"),
+                                  "zeit": datetime.fromtimestamp(e["t"] / 1000, timezone.utc).isoformat()}
+    return sorted(letzte.values(), key=lambda m: m["zeit"])[-5:]
+
+
 def lauf(l):
-    puls = putz = 0; gesehen = live = None
+    puls = putz = nah = 0; gesehen = live = None; gesendet, geraete = {}, {}
+    def raus():  # zählt nur für Geräte, bei denen die App gerade offen ist
+        for g, z in geraete.items():
+            if datetime.now(timezone.utc) - datetime.fromisoformat(z.replace("Z", "+00:00")) < timedelta(minutes=3):
+                gesendet[g] = gesendet.get(g, 0) + 1
     while True:
         try:
             if time.time() - puls > 60:
@@ -74,12 +99,21 @@ def lauf(l):
             f = HIER / "stand.js"
             if f.exists() and f.stat().st_mtime != gesehen:
                 roh = f.read_text(encoding="utf-8")
-                l.stand("zentrale", json.loads(roh.split("=", 1)[1].rstrip().rstrip(";"))); gesehen = f.stat().st_mtime
-            f = HIER / "live.json"  # Liste [{agent,status,text,pct,zeit}], schreibt das HUD aus live-inbox
-            if f.exists() and f.stat().st_mtime != live:
-                l.stand("live", json.loads(f.read_text(encoding="utf-8"))[-5:]); live = f.stat().st_mtime
+                l.stand("zentrale", json.loads(roh.split("=", 1)[1].rstrip().rstrip(";"))); gesehen = f.stat().st_mtime; raus()
+            if time.time() - nah > 12:
+                nah = time.time()
+                for z in l.db("jarvis_stand?select=schluessel,zeit&schluessel=like.geraet:*") or []:
+                    if z["schluessel"][7:] in ("handy", "ipad"):
+                        geraete[z["schluessel"][7:]] = z["zeit"]
+                try:
+                    neu = hud_meldungen()
+                except (OSError, ValueError, KeyError):
+                    neu = live  # HUD ist zu: letzte Meldungen stehen lassen
+                if neu and neu != live:
+                    l.stand("live", neu); live = neu; raus()
+                leitung_schreiben(gesendet, geraete)
             for frage in l.db("jarvis_post?select=id,inhalt&von=eq.handy&status=eq.neu&order=id&limit=5") or []:
-                beantworten(l, frage)
+                beantworten(l, frage); raus()
             if time.time() - putz > 21600:
                 alt = lambda t: urllib.parse.quote((datetime.now(timezone.utc) - timedelta(days=t)).isoformat())
                 l.db("jarvis_post?zeit=lt." + alt(14), methode="DELETE"); l.db("jarvis_post?audio=not.is.null&zeit=lt." + alt(2), {"audio": None}, "PATCH"); putz = time.time()

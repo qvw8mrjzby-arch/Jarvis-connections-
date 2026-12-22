@@ -7,10 +7,11 @@
 <style>
   :root { --c: 242,186,60; --bg: #05070b; --ink: 226,231,240; --line: rgba(255,255,255,.07); }
   * { box-sizing: border-box; }
-  html, body { margin: 0; height: 100%; background: var(--bg); color: rgb(var(--ink)); font: 500 12px/1.35 "JetBrains Mono", "Cascadia Mono", Consolas, ui-monospace, monospace; overflow: hidden; }
+  ::selection { background: rgba(var(--c), .3); }
+  html, body { margin: 0; height: 100%; -webkit-font-smoothing: antialiased; background: var(--bg); color: rgb(var(--ink)); font: 500 12px/1.35 "JetBrains Mono", "Cascadia Mono", Consolas, ui-monospace, monospace; overflow: hidden; }
   canvas { position: fixed; inset: 0; width: 100%; height: 100%; cursor: grab; touch-action: none; }
   canvas.drag { cursor: grabbing; }
-  .kopf { position: fixed; top: 0; left: 0; right: 0; display: flex; align-items: center; gap: 14px; padding: 12px 18px; border-bottom: 1px solid var(--line); pointer-events: none; }
+  .kopf { position: fixed; top: 0; left: 0; right: 0; display: flex; align-items: center; gap: 14px; padding: 12px 18px; border-bottom: 1px solid var(--line); background: linear-gradient(180deg, rgba(5,7,11,.92), rgba(5,7,11,.55) 70%, rgba(5,7,11,0)); pointer-events: none; z-index: 1; }
   .titel { letter-spacing: .22em; font-size: 11px; color: rgba(var(--c), .95); text-shadow: 0 0 12px rgba(var(--c), .45); }
   .titel b { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: rgb(var(--c)); box-shadow: 0 0 10px rgb(var(--c)); margin-right: 8px; vertical-align: 1px; animation: puls 2s ease-in-out infinite; }
   @keyframes puls { 50% { opacity: .35; } }
@@ -22,24 +23,25 @@
   .farben input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
   .spalte { position: fixed; top: 64px; bottom: 54px; width: clamp(200px, 14vw, 280px); display: flex; flex-direction: column; justify-content: center; gap: 10px; pointer-events: none; }
   .spalte.links { left: 18px; } .spalte.rechts { right: 18px; }
-  .spalte h4 { margin: 0 0 2px; font-size: 11px; font-weight: 600; letter-spacing: .18em; color: #9aa3ad; display: flex; justify-content: space-between; }
-  .karte { position: relative; padding: 9px 11px 7px; border: 1px solid var(--line); background: rgba(255,255,255,.018); border-radius: 3px; transition: border-color .4s, background .4s; }
-  .links .karte { border-left: 2px solid rgba(var(--c), .55); }
-  .rechts .karte { border-right: 2px solid rgba(var(--c), .55); }
-  .karte.blitz { border-color: rgba(var(--c), .55); background: rgba(var(--c), .06); }
+  .spalte h4 { margin: 0 0 4px; font-size: 10px; font-weight: 600; letter-spacing: .22em; color: #7e8691; display: flex; justify-content: space-between; }
+  .karte { position: relative; padding: 8px 12px 7px; border: 0; background: linear-gradient(90deg, rgba(255,255,255,.042), rgba(255,255,255,.008)); border-radius: 0 4px 4px 0; backdrop-filter: blur(3px); transition: background .4s, box-shadow .4s; }
+  .links .karte { border-left: 2px solid rgba(var(--c), .45); }
+  .rechts .karte { border-right: 2px solid rgba(var(--c), .45); border-radius: 4px 0 0 4px; background: linear-gradient(270deg, rgba(255,255,255,.042), rgba(255,255,255,.008)); }
+  .karte.blitz { border-color: rgb(var(--c)); background: linear-gradient(90deg, rgba(var(--c), .10), rgba(255,255,255,.01)); }
   .karte .z { display: flex; justify-content: space-between; align-items: baseline; }
-  .karte .n { font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: rgba(var(--ink), .8); }
-  .karte .w { font-size: 18px; font-weight: 600; color: rgb(var(--ink)); font-variant-numeric: tabular-nums; }
-  .karte .u { font-size: 11px; color: #9aa3ad; margin-top: 1px; }
-  .karte .amp { display: inline-block; width: 6px; height: 6px; border-radius: 50%; margin-right: 6px; vertical-align: 1px; }
-  .karte svg { display: block; width: 100%; height: 22px; margin-top: 3px; overflow: visible; }
-  .dicht .karte { padding: 6px 10px 4px; } .dicht .karte svg { height: 15px; } .dicht .karte .w { font-size: 16px; }
+  .karte .n { font-size: 10.5px; letter-spacing: .13em; text-transform: uppercase; color: rgba(var(--ink), .62); }
+  .karte .w { font-size: 17px; font-weight: 500; color: rgb(var(--ink)); font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
+  .karte .u { font-size: 10px; color: #717983; margin-top: 2px; letter-spacing: .02em; }
+  .karte .amp { display: inline-block; width: 5px; height: 5px; border-radius: 50%; margin-right: 7px; vertical-align: 1px; box-shadow: 0 0 7px currentColor; }
+  .karte svg { display: block; width: 100%; height: 20px; margin-top: 4px; overflow: visible; }
+  .karte.leer svg { display: none; }   /* ohne Daten keine Linie – das ist ruhiger als ein Strich auf null */
+  .dicht .karte { padding: 6px 11px 5px; } .dicht .karte svg { height: 14px; } .dicht .karte .w { font-size: 15px; }
   .karte .plus { position: absolute; right: 10px; top: -4px; font-size: 11px; font-weight: 700; color: rgb(var(--c)); text-shadow: 0 0 10px rgba(var(--c), .8); animation: plus 1.6s ease-out forwards; pointer-events: none; }
   @keyframes plus { 0% { opacity: 0; transform: translateY(6px); } 15% { opacity: 1; } 100% { opacity: 0; transform: translateY(-16px); } }
-  .karte.schub { border-color: rgba(var(--c), .8); background: rgba(var(--c), .09); box-shadow: 0 0 22px rgba(var(--c), .18); }
+  .karte.schub { border-color: rgb(var(--c)); background: linear-gradient(90deg, rgba(var(--c), .16), rgba(255,255,255,.01)); box-shadow: 0 0 26px rgba(var(--c), .16); }
   .neu { position: fixed; top: 58px; left: 50%; transform: translate(-50%, -8px); padding: 5px 12px; border: 1px solid rgba(var(--c), .5); background: rgba(5,7,11,.85); color: rgb(var(--c)); font-size: 11px; letter-spacing: .14em; opacity: 0; transition: opacity .35s, transform .35s; pointer-events: none; z-index: 2; }
   .neu.an { opacity: 1; transform: translate(-50%, 0); }
-  .fuss { position: fixed; bottom: 0; left: 0; right: 0; display: flex; gap: 18px; align-items: center; padding: 10px 18px; border-top: 1px solid var(--line); font-size: 11px; color: #9aa3ad; pointer-events: none; }
+  .fuss { position: fixed; bottom: 0; left: 0; right: 0; display: flex; gap: 18px; align-items: center; padding: 10px 18px; border-top: 1px solid var(--line); background: linear-gradient(0deg, rgba(5,7,11,.92), rgba(5,7,11,.55) 70%, rgba(5,7,11,0)); font-size: 11px; color: #9aa3ad; pointer-events: none; z-index: 1; }
   .fuss .jetzt { color: rgba(var(--c), .95); letter-spacing: .16em; }
   .fuss .leg { margin-left: auto; display: flex; gap: 14px; }
   .fuss i { display: inline-block; width: 12px; height: 2px; margin-right: 5px; vertical-align: 2px; }
@@ -65,7 +67,7 @@
 </style>
 </head>
 <body>
-<canvas id="gl" aria-hidden="true"></canvas>
+<canvas id="gl" aria-hidden="true" style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none"></canvas>
 <canvas id="cv"></canvas>
 <div class="kopf">
   <div class="titel"><b></b>JARVIS // BRAIN-KERN</div>
@@ -117,7 +119,8 @@
   let quellen = [
     { id: 'kurse', n: 'Kursarchiv', a: 'unbekannt', u: 'wartet auf Daten' }, { id: 'news', n: 'News', a: 'unbekannt', u: '' },
     { id: 'kal', n: 'Kalender', a: 'unbekannt', u: '' }, { id: 'gehirn', n: 'Gehirn', a: 'unbekannt', u: '' }];
-  const ZIELE = [{ id: 'jarvis', n: 'Jarvis', u: 'an Jarvis übergeben' }, { id: 'edgelab', n: 'Edge Lab', u: 'ins Dashboard' }, { id: 'gehirn', n: 'Gehirn', u: 'gemerkt' }];
+  const ZIELE = [{ id: 'jarvis', n: 'Jarvis', u: 'an Jarvis übergeben' }, { id: 'edgelab', n: 'Edge Lab', u: 'ins Dashboard' }, { id: 'gehirn', n: 'Gehirn', u: 'gemerkt' },
+    { id: 'handy', n: 'Handy', u: 'nicht verbunden' }, { id: 'ipad', n: 'iPad', u: 'nicht verbunden' }];   // Stand kommt von zentrale/verbindung_pc.py
   // Zähler gelten für den heutigen Tag (Ortszeit); um Mitternacht beginnen sie neu
   const tagHeute = () => { const d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); };
   let heute = tagHeute();
@@ -153,11 +156,12 @@
   function kurven() {
     for (const [k, arr] of Object.entries(verlauf)) {
       const el = $('#' + k[0] + '-' + k.slice(1) + ' polyline'), fl = el && el.previousElementSibling; if (!el) continue;
-      const mx = Math.max(...arr), pts = arr.map((v, i) => `${(i / (arr.length - 1) * 100).toFixed(1)},${(20 - (mx ? v / mx : 0) * 17).toFixed(1)}`).join(' ');
-      el.setAttribute('points', pts); el.setAttribute('stroke', `rgba(${C},${mx ? 0.85 : 0.35})`);
-      // bei 0: gepunktete Grundlinie statt flachem Strich; sonst leichte Fläche (15 %)
-      if (mx) el.removeAttribute('stroke-dasharray'); else el.setAttribute('stroke-dasharray', '1.5 3');
-      if (fl) { fl.setAttribute('points', mx ? `0,20 ${pts} 100,20` : ''); fl.setAttribute('fill', `rgba(${C},.15)`); }
+      const mx = Math.max(...arr), karte = el.closest('.karte');
+      if (karte) karte.classList.toggle('leer', !mx);
+      if (!mx) { el.setAttribute('points', ''); if (fl) fl.setAttribute('points', ''); continue; }
+      const pts = arr.map((v, i) => `${(i / (arr.length - 1) * 100).toFixed(1)},${(20 - v / mx * 17).toFixed(1)}`).join(' ');
+      el.setAttribute('points', pts); el.setAttribute('stroke', `rgba(${C},.8)`);
+      if (fl) { fl.setAttribute('points', `0,20 ${pts} 100,20`); fl.setAttribute('fill', `rgba(${C},.13)`); }
     }
   }
   // Fächer weiterschieben (auch wenn der Reiter lange im Hintergrund lag)
@@ -171,11 +175,11 @@
 
   /* ---------- Systemlage ---------- */
   const URLS = ['../system/status.json', '../../system/status.json', 'https://raw.githubusercontent.com/qvw8mrjzby-arch/Visual-Netz-/HEAD/system/status.json'];
-  let takt = 0.6, gesamt = 'unbekannt', elOk = false, elZeit = 0; const neueDaten = [];
+  let takt = 0.18, gesamt = 'unbekannt', elOk = false, elZeit = 0; const neueDaten = [];
   async function laden() {
     let s = null;
     for (const u of URLS) { try { const r = await fetch(u + (u.startsWith('http') ? '?t=' + Date.now() : ''), { cache: 'no-store' }); if (r.ok) { s = await r.json(); break; } } catch { } }
-    if (!s) { $('#lage').textContent = 'keine Systemdaten · Kern läuft im Leerlauf'; takt = 0.9; quellenNeu(); karten(); return; }
+    if (!s) { $('#lage').textContent = 'keine Systemdaten · Kern läuft im Leerlauf'; takt = 0.18; quellenNeu(); karten(); return; }
     gesamt = s.gesamt || 'unbekannt';
     const neu = [];
     for (const p of s.projekte || []) for (const x of p.punkte || []) if (x.art === 'daten' && !p.pausiert) neu.push({ id: (p.id + '-' + x.name).replace(/[^a-z0-9]+/gi, '').toLowerCase(), n: KURZ[x.name] || x.name, a: x.ampel, u: alterText(x.alter_h), alter: x.alter_h });
@@ -197,13 +201,31 @@
     const z = s.zaehler || {}, sum = Object.values(z).reduce((a, b) => a + b, 0);
     const wort = { ok: 'alles läuft', warnung: 'Warnung', fehler: 'Fehler', unbekannt: 'unklar' }[gesamt] || gesamt;
     $('#lage').textContent = `${wort} · ${z.ok || 0}/${sum} Punkte ok · geprüft ${s.erstellt ? new Date(s.erstellt).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' }) : '—'}`;
-    takt = gesamt === 'ok' ? 0.16 : gesamt === 'fehler' ? 0.42 : 0.26;
+    takt = 0.42 / Math.max(0.25, gewSumme);   // viele frische Quellen = dichter Strom, wenig = dünner
     karten();
     while (neueDaten.length) schub(neueDaten.shift(), 18);
   }
   addEventListener('resize', () => setTimeout(anker, 50));
+  // Wie stark eine Quelle strömt: frische, grüne Quellen liefern viel, alte oder gestörte wenig.
+  const GEW_AMPEL = { ok: 1, lokal: 0.8, warnung: 0.5, fehler: 0.2, unbekannt: 0.25, pausiert: 0.04 };
+  let gewSumme = 1;
+  function gewichten() {
+    gewSumme = 0;
+    for (const q of quellen) {
+      const h = q.alter, frisch = h == null ? 0.45 : h < 1 ? 1 : h < 6 ? 0.8 : h < 24 ? 0.55 : h < 72 ? 0.3 : 0.15;
+      q.gew = (GEW_AMPEL[q.a] ?? 0.25) * frisch;
+      gewSumme += q.gew;
+    }
+    if (gewSumme <= 0) gewSumme = 0.2;
+  }
+  const quelleWaehlen = () => {   // je mehr eine Quelle liefert, desto öfter kommt von dort ein Partikel
+    let r = Math.random() * gewSumme;
+    for (let i = 0; i < quellen.length; i++) { r -= quellen[i].gew || 0; if (r <= 0) return i; }
+    return quellen.length - 1;
+  };
   // Quellenliste hat sich geändert: laufende Pakete/Schübe auf die neuen Plätze umhängen, verschwundene verwerfen
   function quellenNeu() {
+    gewichten();
     const idx = (id) => quellen.findIndex((q) => q.id === id);
     for (let i = teile.length - 1; i >= 0; i--) { const j = idx(teile[i].qid); if (j < 0) teile.splice(i, 1); else teile[i].qi = j; }
     for (let i = schuebe.length - 1; i >= 0; i--) { const j = idx(schuebe[i].qid); if (j < 0) schuebe.splice(i, 1); else schuebe[i].qi = j; }
@@ -227,24 +249,27 @@
     anzahl = Math.max(1, Math.min(60, (+anzahl | 0) || 14));
     text = text == null ? null : String(text).slice(0, 60);
     letzte = { n: quellen[qi].n, t: Date.now() }; letzteZeigen();
-    if (ruhig) { for (let i = 0; i < anzahl; i++) { zaehle('q' + quellen[qi].id); zaehle('z' + ZIELE[zi != null && zi >= 0 ? zi : i % ZIELE.length].id); } } // ruhiges Bild: nur zählen
+    if (ruhig) { for (let i = 0; i < anzahl; i++) { zaehle('q' + quellen[qi].id); zaehle('z' + ZIELE[zi != null && zi >= 0 ? zi : i % 3].id); } } // ruhiges Bild: nur zählen
     else schuebe.push({ qi, qid: quellen[qi].id, rest: anzahl, zi: zi >= 0 ? zi : null, t: 0 });
     const k = $('#q-' + quellen[qi].id);
     if (k) { k.classList.add('schub'); const b = document.createElement('span'); b.className = 'plus'; b.textContent = '+' + anzahl; k.appendChild(b);
       setTimeout(() => b.remove(), 1700); clearTimeout(k.__s); k.__s = setTimeout(() => k.classList.remove('schub'), 2600); }
     const n = $('#neu'); n.textContent = (text || 'NEUE DATEN · ' + quellen[qi].n.toUpperCase()) + ' · ' + anzahl + ' PAKETE'; n.classList.add('an');
     clearTimeout(neuT); neuT = setTimeout(() => n.classList.remove('an'), 3200);
-    kernPuls = 1;
+    pulsV += 7; if (pulsV > 14) pulsV = 14;
+    vy += 9;                         // der Treffer stupst die Kugel sichtbar an
+    beule(einPunkt(qi), 0.1, 0.22, 2.2);
   }
-  let kernPuls = 0;
+  let kernPuls = 0, pulsV = 0;   // kernPuls federt: ein Stoß, dann schwingt die Kugel aus
   window.schub = schub; // für Tests in der Konsole: schub('news', 20)
 
   // 1) Ereignisse aus dem HUD: postMessage oder BroadcastChannel('jarvis-daten'); Werte werden begrenzt
   const kurz = (t, n) => (t == null ? null : String(t).slice(0, n));
   const annehmen = (d) => {
     if (!d || typeof d !== 'object') return;
+    if (d.typ === 'zustand' && kern) { kern.zustand(String(d.status || d.zustand), { pct: d.pct }); kernBis = performance.now() + 12000; }
+    if (d.typ === 'pegel' && kern) kern.pegel(d.wert);
     if (d.typ === 'daten') schub(kurz(d.quelle, 40) || 'edgelab-push', d.anzahl || 14, kurz(d.ziel, 20), kurz(d.text, 60));
-    if (d.typ === 'zustand' && kern) { kern.zustand(String(d.status || d.zustand), { pct: d.pct }); kernBis = performance.now() + 20000; }
     if (d.type === 'edgelab-summary') { elOk = true; elZeit = Date.now(); schub('edgelab-push', 16, 'jarvis', 'EDGE LAB → HUD'); }
   };
   try { new BroadcastChannel('jarvis-daten').onmessage = (e) => annehmen(e.data); } catch { }
@@ -263,12 +288,27 @@
       } catch { }
     }
   }
+  // 3) Leitung zu Handy und iPad: gezählt wird nur, was wirklich an ein angemeldetes Gerät geschickt wurde
+  let leerZiele = 3, gesendetAlt = null;
+  async function leitungPruefen() {
+    let d = null; try { const r = await fetch('/m/leitung-stand.js?t=' + Date.now(), { cache: 'no-store' }); if (r.ok) d = JSON.parse(await r.text()); } catch { }
+    const lebt = d && Date.now() - Date.parse(d.zeit) < 180000;
+    for (const [i, id] of [[3, 'handy'], [4, 'ipad']]) {
+      const g = d && d.geraete && d.geraete[id], alt = g ? (Date.now() - Date.parse(g.zeit)) / 3600000 : null;
+      const u = $('#z-' + id + ' .u'); if (u) u.textContent = !lebt ? 'Verbindung aus' : !g ? 'noch nicht angemeldet' : alt < 0.05 ? 'online' : 'zuletzt ' + alterText(alt);
+      const n = lebt && g ? +g.gesendet || 0 : 0, vor = gesendetAlt && gesendetAlt[id];
+      if (vor != null && n > vor) for (let k = 0; k < Math.min(12, (n - vor) * 4); k++) setTimeout(() => ruhig ? zaehle('z' + id) : neu(null, i, true, false, k % 4 ? true : 'raus'), k * 90);
+      (gesendetAlt = gesendetAlt || {})[id] = n;
+    }
+    leerZiele = lebt && d.geraete && d.geraete.handy ? (d.geraete.ipad ? 5 : 4) : 3;
+  }
+  setInterval(leitungPruefen, 10000); setTimeout(leitungPruefen, 1200);
   setInterval(feedPruefen, 15000); setTimeout(feedPruefen, 1500);
 
   /* ---------- Kugel ---------- */
   let W = 0, H = 0, dpr = 1, R = 100, CX = 0, CY = 0;
   const A = { q: [], z: [] };
-  let handy = false;
+  let handy = false, winzig = false, bgStreifen = null;
   function anker() {
     if (handy) { // Handy: keine Leitungen, Pakete starten und enden am Kugelrand
       A.q = quellen.map((_, i) => { const e = einPunkt(i); return [CX + e[0] * R * 1.32, CY + e[1] * R * 1.32]; });
@@ -279,32 +319,109 @@
   }
   const groesse = () => {
     dpr = Math.min(2, devicePixelRatio || 1); W = innerWidth; H = innerHeight; cv.width = W * dpr; cv.height = H * dpr;
-    handy = W < 600;
+    const kopfH = $('.kopf').offsetHeight, fussH = $('.fuss').offsetHeight, platz = H - kopfH - fussH;
+    winzig = W < 470 || platz < 310;        // z. B. als eine Kachel von mehreren
+    handy = W < 600 || winzig; bgStreifen = null;
     const ql = $('#quellen'), zl = $('#ziele');
-    if (handy) {
+    ql.style.display = zl.style.display = winzig ? 'none' : '';
+    if (winzig) {
+      const D = Math.max(90, Math.min(W * 0.84, platz * 0.88));
+      R = D / 2 * 0.9; CX = W / 2; CY = kopfH + platz / 2;
+      ql.style.top = zl.style.top = ''; $('#neu').style.top = (kopfH + 6) + 'px';
+    } else if (handy) {
       // Kugel oben (~70 vw, höchstens 55 % der Höhe), darunter Quellen-Raster und Ausgangs-Zeile
-      const kopf = $('.kopf').offsetHeight, fuss = $('.fuss').offsetHeight;
-      const hq = ql.offsetHeight, hz = zl.offsetHeight, frei = H - kopf - fuss - hq - hz - 28;
+      const hq = ql.offsetHeight, hz = zl.offsetHeight, frei = platz - hq - hz - 28;
       const D = Math.max(120, Math.min(W * 0.7, H * 0.55, frei));
-      R = D / 2 * 0.86; CX = W / 2; CY = kopf + 6 + D / 2;
-      ql.style.top = (kopf + 12 + D) + 'px'; zl.style.top = (kopf + 12 + D + hq + 8) + 'px'; $('#neu').style.top = (kopf + 6) + 'px';
+      R = D / 2 * 0.86; CX = W / 2; CY = kopfH + 6 + D / 2;
+      ql.style.top = (kopfH + 12 + D) + 'px'; zl.style.top = (kopfH + 12 + D + hq + 8) + 'px'; $('#neu').style.top = (kopfH + 6) + 'px';
     } else {
       ql.style.top = zl.style.top = $('#neu').style.top = '';
       const spalte = (ql.getBoundingClientRect().width || 200) + 18; CX = W / 2; CY = 64 + (H - 64 - 54) / 2;
       R = Math.max(60, Math.min((H - 64 - 54) * 0.40, (W - 2 * spalte - 120) / 2));
     }
+    zielN = 4 * Math.PI * R * R / (ABSTAND * ABSTAND); wolkeStufe();
+    for (const p of teile) p.spur.length = 0;   // sonst stehen nach dem Umbau alte Spuren als Striche im Bild
     anker(); if (kern) kern.groesse(W, H);
   };
   addEventListener('resize', groesse);
   // Eintritt je Quelle (linke Kugelseite) und Sammelpunkt je Ziel (rechte Seite), in Kugel-Einheiten
   const einPunkt = (qi) => { const ey = (qi - (quellen.length - 1) / 2) / Math.max(1, quellen.length) * 1.1; return [-Math.sqrt(Math.max(0.05, 1 - ey * ey)) * 0.98, ey, 0]; };
   const zielY = (zi) => (zi - (ZIELE.length - 1) / 2) / ZIELE.length * 0.9;
-  // Fibonacci-Kugel
-  const N = 4200, PX = new Float32Array(N), PY = new Float32Array(N), PZ = new Float32Array(N);
-  for (let i = 0; i < N; i++) { const y = 1 - (i + 0.5) / N * 2, r = Math.sqrt(1 - y * y), t = i * 2.399963; PX[i] = Math.cos(t) * r; PY[i] = y; PZ[i] = Math.sin(t) * r; }
-  // Neue Grafik (kern.js): 16.000 Punkte auf der Grafikkarte, gleiche Drehung und gleicher Platz. Fehlt sie, malt die alte Kugel.
-  let kern = null, kernBis = 0; try { kern = new JarvisKern($('#gl'), { extra: 0, fuellen: false, zurueck: false }); if (!kern.ok) kern = null; } catch (e) { console.warn('Kern', e); }
-  const wellen = []; // Lichtringe, wo Pakete ein- und austreten
+  // Neue Grafik (jarviskern.js): Punkte auf der Grafikkarte, gleiche Drehung, gleicher Platz, die Haut gibt genauso nach.
+  // Fehlt sie, malt weiter unten die bisherige Kugel.
+  let kern = null, kernBis = 0; try { kern = new JarvisKern($('#gl'), { extra: 0.55, punkte: 42000, fuellen: false, zurueck: false }); if (!kern.ok) kern = null; } catch (e) { console.warn('Kern', e); kern = null; }
+  // Fibonacci-Kugel. schritt2 = Sparmodus (jeder 2. Punkt); die Verteilung bleibt dabei gleichmäßig.
+  const NMAX = 60000, PX = new Float32Array(NMAX), PY = new Float32Array(NMAX), PZ = new Float32Array(NMAX);
+  let N = 0;
+  const ABSTAND = 3.6;   // angepeilter Abstand zweier Punkte in Bildschirmpunkten (gut 1 mm)
+  function wolke(n) {    // Fibonacci-Kugel: gleichmäßig verteilte Punkte, ohne Nähte und Pole
+    N = Math.max(4000, Math.min(NMAX, n | 0));
+    for (let i = 0; i < N; i++) { const y = 1 - (i + 0.5) / N * 2, r = Math.sqrt(1 - y * y), t = i * 2.399963; PX[i] = Math.cos(t) * r; PY[i] = y; PZ[i] = Math.sin(t) * r; }
+  }
+  // Kommt der Rechner nicht mit, wird die Wolke stufenweise dünner – gleichmäßig, nicht lückenhaft.
+  const STUFEN = [1, 0.74, 0.55, 0.4]; let stufe = 0, zielN = 0;
+  const wolkeStufe = () => wolke(zielN * STUFEN[stufe]);
+  const HMAX = 7000, HX = new Float32Array(HMAX), HY = new Float32Array(HMAX), HA = new Float32Array(HMAX), HK = new Float32Array(HMAX);
+  // Die Punkte werden nach Helligkeit einsortiert und dann topfweise gezeichnet. Sonst stellt der
+  // Browser für jeden einzelnen Punkt die Deckkraft neu ein – das kostet mehr als das Rechnen selbst.
+  const LV = 24, TOPF = LV * 2;
+  const TL = new Int32Array(NMAX), TX = new Float32Array(NMAX), TY = new Float32Array(NMAX), TS = new Float32Array(NMAX);
+  const OX = new Float32Array(NMAX), OY = new Float32Array(NMAX), OS = new Float32Array(NMAX);
+  // Bei so vielen Punkten liegt die Haut fast geschlossen da – darum deutlich zarter als vorher.
+  const ZAHL = new Int32Array(TOPF), ANF = new Int32Array(TOPF), POS = new Int32Array(TOPF);
+  const wellen = []; // kurzer Lichtblitz genau dort, wo ein Paket die Haut durchstößt
+
+  /* ---------- Die Haut gibt nach ----------
+     Jede Beule ist eine Richtung im Sichtraum plus ein Ring, der über die Oberfläche nach außen läuft.
+     u = Sehnenquadrat (2 − 2·cos) zur Mitte der Beule: 0 in der Mitte, 4 auf der Gegenseite.
+     Pakete im Kern drücken die Haut von innen nach außen – je näher sie ihr kommen, desto stärker. */
+  const beulen = []; const SMAX = 0.13;   // so weit darf die Haut höchstens nachgeben
+  function beule(v, amp, breite, tempo) {
+    if (ruhig) return;
+    const l = Math.hypot(v[0], v[1], v[2]) || 1, x = v[0] / l, y = v[1] / l, z = v[2] / l, jetzt = uhr;
+    // dieselbe Stelle kurz hintereinander (Datenschub): eine Welle, die kräftiger wird – nicht zwanzig übereinander
+    for (const b of beulen) if (jetzt - b.t0 < 0.16 && b.x * x + b.y * y + b.z * z > 0.985) { b.a0 = Math.min(0.1, b.a0 + amp * 0.3); return; }
+    if (beulen.length > 7) beulen.shift();
+    beulen.push({ x, y, z, u: 0, w: breite, a: amp, a0: amp, tempo, t0: jetzt });
+  }
+  const FELD = []; for (let i = 0; i < 16; i++) FELD.push({ x: 0, y: 0, z: 0, u: 0, iw: 1, a: 0, lo: 0, hi: 0 });
+  let nf = 0, atem = 0, atmung = 1, drin = 0;
+  const HUB = 0.62;   // ab hier wölbt sich die Austrittsstelle
+  const setzen = (i, x, y, z, u, w, a) => { const f = FELD[i]; f.x = x; f.y = y; f.z = z; f.u = u; f.iw = 1 / w; f.a = a; f.lo = 1 - (u + w) / 2; f.hi = 1 - (u - w) / 2; };
+  // Wie weit ist die Haut in dieser Richtung (Einheitsvektor) nach außen gegangen?
+  function dehnung(dx, dy, dz) {
+    let sum = 0;
+    for (let i = 0; i < nf; i++) { const f = FELD[i]; const d = dx * f.x + dy * f.y + dz * f.z; if (d <= f.lo || d >= f.hi) continue; const t = (2 - 2 * d - f.u) * f.iw, g = 1 - t * t; sum += f.a * g * g; }
+    if (sum <= 0) return atmung;
+    const q = sum / SMAX; return atmung + sum / Math.sqrt(1 + q * q);
+  }
+  // Punkt mitwandern lassen: an der Haut voll, im Kern gar nicht
+  function haut(v) {
+    const l = Math.hypot(v[0], v[1], v[2]); if (l < 1e-6) return [0, 0, 0];
+    const m = 1 + (dehnung(v[0] / l, v[1] / l, v[2] / l) - 1) * Math.min(1, l);
+    return [v[0] * m, v[1] * m, v[2] * m];
+  }
+  function felderNeu(dt) {
+    atem += dt;
+    for (let i = beulen.length - 1; i >= 0; i--) {
+      const b = beulen[i]; b.u += dt * b.tempo; b.w = Math.min(0.5, b.w + dt * 0.18);
+      b.a = b.a0 * Math.max(0, 1 - b.u / 2.6) * Math.min(1, b.u * 16 + 0.1);   // kurz anschwellen, dann auslaufen
+      if (b.u > 2.7) beulen.splice(i, 1);
+    }
+    atmung = ruhig ? 1 : 1 + Math.sin(atem * 0.85) * 0.007 + Math.sin(atem * 0.31 + 1.7) * 0.004 + kernPuls * 0.030;
+    nf = 0;
+    if (ruhig) return;
+    for (const b of beulen) { if (nf >= 8) break; setzen(nf++, b.x, b.y, b.z, b.u, b.w, b.a); }
+    // Was im Kern steckt, sieht man nicht – aber kurz bevor es wieder herauskommt, hebt sich dort die Haut.
+    drin = 0; for (const p of teile) if (p.ph === 1) drin++;
+    const teiler = drin > 3 ? 3 / drin : 1;
+    for (const p of teile) {
+      if (nf >= 16 || p.ph !== 1 || p.t < HUB) continue;
+      const e = (p.t - HUB) / (1 - HUB), v = p.aus, l = Math.hypot(v[0], v[1], v[2]) || 1;
+      setzen(nf++, v[0] / l, v[1] / l, v[2] / l, 0, 0.38, 0.10 * p.g * e * e * teiler);
+    }
+  }
+
   const START = { rx: -0.32, ry: 0 };
   let rx = START.rx, ry = 0, vx = 0, vy = 0, zoom = 1, zoomZiel = 1, ziehen = false, lx = 0, ly = 0, spin = 0;
   cv.addEventListener('pointerdown', (e) => { ziehen = true; lx = e.clientX; ly = e.clientY; cv.setPointerCapture(e.pointerId); cv.classList.add('drag'); });
@@ -333,14 +450,14 @@
   // deko = Leerlauf-Paket (nur Bewegung, zählt nicht); echte Pakete zählen an der Quelle beim Start und am Ziel bei Ankunft
   function neu(qi, zi, gross, fehler, deko) {
     if (!quellen.length) return;
-    qi = qi ?? (rr++ % quellen.length); if (!quellen[qi]) return;
-    zi = zi ?? Math.floor(Math.random() * ZIELE.length); if (!ZIELE[zi]) zi = 0;
+    qi = qi ?? quelleWaehlen(); if (!quellen[qi]) return;
+    zi = zi ?? Math.floor(Math.random() * (deko ? leerZiele : 3)); if (!ZIELE[zi]) zi = 0;
     const zy = zielY(zi), j = () => Math.random() - 0.5;
     // sanfte Bögen: wenig Tiefe/Wirbel; vor dem Ausgang an einem Sammelpunkt je Ziel bündeln
     teile.push({ qi, qid: quellen[qi].id, zi, ph: 0, t: 0, ein: einPunkt(qi), aus: [0.97 + j() * 0.05, zy + j() * 0.07, j() * 0.12],
-      tief: j() * 0.45, wirbel: j() * 0.18, dur: [1.25, 1.8 + Math.random() * 0.4, 0.55 + Math.random() * 0.5, 1.05],
-      g: gross ? 1.5 : 1, f: fehler, deko: !!deko, spur: [] });
-    if (teile.length > 220) teile.shift();
+      tief: j() * 0.45, wirbel: j() * 0.18, dur: [2.2 + Math.random() * 0.6, 1.5 + Math.random() * 0.4, 0.75 + Math.random() * 0.4, 1.8 + Math.random() * 0.4],
+      g: gross ? 1.5 : 1, f: fehler, deko: !!deko, raus: deko === 'raus', o: 1, sp: j() * 26, spur: [] });
+    if (teile.length > 700) teile.shift();
     if (!deko) zaehle('q' + quellen[qi].id);
   }
   // postMessage nur vom HUD (Elternfenster) oder von derselben Herkunft annehmen
@@ -355,6 +472,7 @@
 
   function schritt(dt) {
     uhr += dt; spin += dt * 0.12; zoom += (zoomZiel - zoom) * Math.min(1, dt * 6);
+    felderNeu(dt);
     if (!ziehen) { ry += vy * dt * 0.0167 * 60 * 0.0167; rx += vx * dt * 0.0167 * 60 * 0.0167; vx *= Math.pow(0.05, dt); vy *= Math.pow(0.05, dt); }
     if (uhr >= naechst && quellen.length) {
       // Leerlauf: dichter Strom, je besser die Lage (Deko, zählt nicht)
@@ -363,89 +481,163 @@
     }
     for (let i = schuebe.length - 1; i >= 0; i--) { const b = schuebe[i]; b.t -= dt; if (b.t > 0) continue;
       b.t = 0.07 + Math.random() * 0.06; if (quellen[b.qi]) neu(b.qi, b.zi, true, false); else b.rest = 0; if (--b.rest <= 0) schuebe.splice(i, 1); }
-    kernPuls *= Math.pow(0.35, dt);
-    // Lichtringe: nach ~600 ms weg
-    for (let i = wellen.length - 1; i >= 0; i--) { const w = wellen[i]; w.r += dt * 60; w.a -= dt * w.a0 / 0.6; if (w.a <= 0) wellen.splice(i, 1); }
+    pulsV += (-40 * kernPuls - 7.8 * pulsV) * dt; kernPuls += pulsV * dt;
+    if (kernPuls > 1.6) { kernPuls = 1.6; if (pulsV > 0) pulsV = 0; }
+    // Lichtblitz am Durchstoßpunkt: nach ~500 ms weg
+    for (let i = wellen.length - 1; i >= 0; i--) { const w = wellen[i]; w.r += dt * 54; w.a -= dt * w.a0 / 0.5; if (w.a <= 0) wellen.splice(i, 1); }
     for (let i = teile.length - 1; i >= 0; i--) {
       const p = teile[i]; p.t += dt / p.dur[p.ph];
-      if (p.t >= 1) { p.t = 0; p.ph++; if ((p.ph === 1 || p.ph === 3) && wellen.length < 40) { const w = sicht(p.ph === 1 ? p.ein : p.aus), a0 = p.ph === 1 ? 0.6 : 0.4; wellen.push({ x: w[0], y: w[1], r: 2, a: a0, a0 }); }
-        if (p.ph === 4) { teile.splice(i, 1); if (!p.deko && ZIELE[p.zi]) zaehle('z' + ZIELE[p.zi].id); continue; } }
+      if (p.t >= 1) {
+        p.t = 0; p.ph++;
+        if (p.ph === 1 || p.ph === 2) {   // taucht ein bzw. bricht durch: die Haut wölbt sich, eine Welle läuft darüber
+          if (!p.deko) {   // nur echte Daten wölben die Haut; der Leerlaufstrom fließt ruhig durch
+            const v = p.ph === 1 ? p.ein : p.aus;
+            beule(v, 0.075 * p.g, 0.2, 2.6);
+            pulsV += 1.1 * p.g; if (pulsV > 14) pulsV = 14;
+            if (wellen.length < 14) { const s = sicht(haut(v)), a0 = p.ph === 1 ? 0.45 : 0.35; wellen.push({ x: s[0], y: s[1], r: 2, a: a0, a0 }); }
+          }
+        }
+        if (p.ph === 2) p.spur.length = 0;   // taucht neu auf: keine Spur quer durch die Kugel
+        if (p.ph === 4) { teile.splice(i, 1); if ((!p.deko || p.raus) && ZIELE[p.zi]) zaehle('z' + ZIELE[p.zi].id); continue; }
+      }
+      if (p.ph === 1) { p.s = null; p.o = 0; continue; }   // steckt in der Kugel – von außen nicht zu sehen
+      p.o = p.ph === 0 ? (p.t < 0.84 ? 1 : 1 - (p.t - 0.84) / 0.16) : p.ph === 2 ? Math.min(1, p.t / 0.3) : 1;
       let s;
-      if (p.ph === 0) { const a = A.q[p.qi] || [0, CY], b = sicht(p.ein), e = easeIn(p.t), h = handy ? 0.3 : 1; s = bez2(a, [a[0] + 80 * h, a[1]], [b[0] - 90 * h, b[1]], b, e).concat([1, -9]); s[2] = b[2]; s[3] = 0; }
-      else if (p.ph === 1) { // durch den Kern: Bogen mit Tiefe und leichtem Wirbel
-        const e = 0.25 * p.t + 0.75 * decel(p.t), v = [p.ein[0] + (p.aus[0] - p.ein[0]) * e, p.ein[1] + (p.aus[1] - p.ein[1]) * e + Math.sin(e * Math.PI) * p.wirbel * 0.5, Math.sin(e * Math.PI) * p.tief + p.aus[2] * e];
-        s = sicht(v); }
+      if (p.ph === 0) { const q = A.q[p.qi] || [0, CY], a = [q[0], q[1] + p.sp * 0.35], b = sicht(haut(p.ein)), e = easeIn(p.t), h = handy ? 0.3 : 1;
+        s = bez2(a, [a[0] + 80 * h, a[1] + p.sp], [b[0] - 90 * h, b[1] + p.sp * 0.5], b, e).concat([1, -9]); s[2] = b[2]; s[3] = 0; }
       else if (p.ph === 2) { // sammeln am rechten Rand (Schwarm)
-        const k = Math.sin(Math.PI * p.t), w = p.t * 4 + p.wirbel * 20; s = sicht([p.aus[0] + Math.sin(w) * 0.025 * k, p.aus[1] + (1 - Math.cos(w)) * 0.02 * k, p.aus[2]]); }
-      else { const a = sicht(p.aus), b = A.z[p.zi] || [W, CY], e = ease(p.t), h = handy ? 0.3 : 1; s = bez2(a, [a[0] + 90 * h, a[1]], [b[0] - 80 * h, b[1]], b, e).concat([a[2], 0]); }
-      p.s = s; p.spur.unshift([s[0], s[1]]); if (p.spur.length > 16) p.spur.pop();
+        const k = Math.sin(Math.PI * p.t), w = p.t * 4 + p.wirbel * 20;
+        s = sicht(haut([p.aus[0] + Math.sin(w) * 0.025 * k, p.aus[1] + (1 - Math.cos(w)) * 0.02 * k, p.aus[2]])); }
+      else { const a = sicht(haut(p.aus)), z = A.z[p.zi] || [W, CY], b = [z[0], z[1] + p.sp * 0.35], e = ease(p.t), h = handy ? 0.3 : 1;
+        s = bez2(a, [a[0] + 90 * h, a[1] + p.sp * 0.5], [b[0] - 80 * h, b[1] + p.sp], b, e).concat([a[2], 0]); }
+      p.s = s; p.spur.unshift([s[0], s[1]]); if (p.spur.length > 13) p.spur.pop();
     }
   }
 
   function zeichnen(now) {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
-    // Raster ganz zart
-    ctx.strokeStyle = 'rgba(255,255,255,.025)'; ctx.lineWidth = 1;
-    for (let x = (CX % 40); x < W; x += 40) { ctx.beginPath(); ctx.moveTo(x, 64); ctx.lineTo(x, H - 54); ctx.stroke(); }
-    // Leitungen Quelle → Kugel, Kugel → Ziel
-    const Rk = R * zoom * CAM / CAM;
-    ctx.lineWidth = 1.1;
-    if (!handy) quellen.forEach((q, i) => { const a = A.q[i]; if (!a) return; const b = sicht(einPunkt(i));
-      const an = schuebe.some((x) => x.qi === i) ? 1 : 0;
-      const g = ctx.createLinearGradient(a[0], 0, b[0], 0); g.addColorStop(0, `rgba(${C},${0.45 + 0.5 * an})`); g.addColorStop(1, `rgba(${C},${0.06 + 0.3 * an})`);
-      ctx.strokeStyle = g; ctx.lineWidth = 1.1 + 1.2 * an; ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.bezierCurveTo(a[0] + 80, a[1], b[0] - 90, b[1], b[0], b[1]); ctx.stroke(); });
-    ctx.lineWidth = 1.1;
-    if (!handy) ZIELE.forEach((z, i) => { const b = A.z[i]; if (!b) return; const a = sicht([0.98, zielY(i), 0]);
-      const g = ctx.createLinearGradient(a[0], 0, b[0], 0); g.addColorStop(0, `rgba(${C},.06)`); g.addColorStop(1, `rgba(${C},.45)`);
-      ctx.strokeStyle = g; ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.bezierCurveTo(a[0] + 90, a[1], b[0] - 80, b[1], b[0], b[1]); ctx.stroke(); });
-    if (kern) {
+    // Leitungen: enden genau da, wo die Haut gerade steht
+    if (!handy) {
+      quellen.forEach((q, i) => { const a = A.q[i]; if (!a) return; const b = sicht(haut(einPunkt(i)));
+        const an = schuebe.some((x) => x.qi === i) ? 1 : 0;
+        const g = ctx.createLinearGradient(a[0], 0, b[0], 0); g.addColorStop(0, `rgba(${C},${0.40 + 0.5 * an})`); g.addColorStop(1, `rgba(${C},${0.05 + 0.32 * an})`);
+        ctx.strokeStyle = g; ctx.lineWidth = 0.9 + 1.3 * an; ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.bezierCurveTo(a[0] + 80, a[1], b[0] - 90, b[1], b[0], b[1]); ctx.stroke(); });
+      ctx.lineWidth = 0.9;
+      ZIELE.forEach((z, i) => { const b = A.z[i]; if (!b) return; const a = sicht(haut([0.98, zielY(i), 0]));
+        const g = ctx.createLinearGradient(a[0], 0, b[0], 0); g.addColorStop(0, `rgba(${C},.05)`); g.addColorStop(1, `rgba(${C},.40)`);
+        ctx.strokeStyle = g; ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.bezierCurveTo(a[0] + 90, a[1], b[0] - 80, b[1], b[0], b[1]); ctx.stroke(); });
+    }
+
+    // Kern-Glühen, atmet mit
+    const Rk = R * zoom * atmung;
+    const gl = ctx.createRadialGradient(CX, CY, 0, CX, CY, Rk * 1.3);
+    const satt = Math.min(1, drin / 7), kp = Math.max(0, kernPuls);
+    gl.addColorStop(0, `rgba(${C},${0.085 + 0.12 * kp + 0.05 * satt})`); gl.addColorStop(0.45, `rgba(${C},${0.045 + 0.045 * kp + 0.022 * satt})`); gl.addColorStop(0.78, `rgba(${C},.028)`); gl.addColorStop(1, `rgba(${C},0)`);
+    ctx.fillStyle = gl; ctx.beginPath(); ctx.arc(CX, CY, Rk * 1.3, 0, 7); ctx.fill();
+
+    // Kugelpunkte: erst die hintere, dann die vordere Hälfte. Randlicht macht die Silhouette klar,
+    // der Wellenkamm wird heller – die Haut leuchtet da auf, wo sie nachgibt.
+    const a0 = ry + spin, cy = Math.cos(a0), sy = Math.sin(a0), cxr = Math.cos(rx), sxr = Math.sin(rx);
+    if (kern && kern.ok) {
       if (now > kernBis) { const z = gesamt === 'fehler' ? 'fehler' : schuebe.length ? 'arbeitet' : 'ruht'; if (kern.name !== z) { kern.zustand(z); kernBis = now + 1600; } }
       kern.farbe(C.join(',')); kern.schritt(Math.min(.05, (now - (kern.vor || now)) / 1000)); kern.vor = now;
-      kern.cx = CX; kern.cy = CY; kern.r = R; kern.zoom = zoom; kern.rot = [rx, ry]; kern.spin = spin; kern.wellen = wellen; kern.puls = Math.max(kern.puls, kernPuls * .8); kern.malen();
+      kern.cx = CX; kern.cy = CY; kern.r = R; kern.zoom = zoom; kern.rot = [rx, ry]; kern.spin = spin; kern.wellen = wellen; kern.beulen = FELD.slice(0, nf); kern.puls = Math.max(kern.puls, Math.max(0, kernPuls) * .8); kern.malen();
     }
-    // Kern-Glühen
-    const g = ctx.createRadialGradient(CX, CY, 0, CX, CY, Rk * 1.25);
-    g.addColorStop(0, `rgba(${C},${0.10 + 0.12 * kernPuls})`); g.addColorStop(0.7, `rgba(${C},.035)`); g.addColorStop(1, `rgba(${C},0)`);
-    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(CX, CY, Rk * 1.25, 0, 7); ctx.fill();
-    // Kugelpunkte: erst die hintere, dann die vordere Hälfte; Randlicht macht die Silhouette klar
-    const a0 = ry + spin, cy = Math.cos(a0), sy = Math.sin(a0), cxr = Math.cos(rx), sxr = Math.sin(rx);
-    const hell = [0, 1, 2].map((i) => Math.round(C[i] + (255 - C[i]) * 0.5));
-    for (let pass = 0; pass < 2 && !kern; pass++) {
-      ctx.fillStyle = pass ? `rgb(${hell})` : `rgb(${C})`;
-      for (let i = 0; i < N; i++) {
-        const x1 = PX[i] * cy + PZ[i] * sy, z1 = -PX[i] * sy + PZ[i] * cy;
-        const y2 = PY[i] * cxr - z1 * sxr, z2 = PY[i] * sxr + z1 * cxr;
-        if ((z2 < 0) !== !!pass) continue;
-        const k = CAM / (CAM + z2) * zoom, sx = CX + x1 * R * k, sy2 = CY + y2 * R * k;
-        const vorn = (1 - z2) / 2, rand = 1 - Math.abs(z2);
-        let a = pass ? 0.16 + 0.5 * vorn * vorn + 0.38 * rand * rand * rand : 0.035 + 0.1 * rand * rand;
-        for (const w of wellen) { const dx = sx - w.x, dy = sy2 - w.y, d = Math.sqrt(dx * dx + dy * dy), front = w.r; if (Math.abs(d - front) < 9) a += 0.55 * w.a * (1 - Math.abs(d - front) / 9); }
-        ctx.globalAlpha = Math.min(1, a); const g = (pass ? 1.15 : 0.85) * k;
-        ctx.fillRect(sx - g / 2, sy2 - g / 2, g, g);
+    const hell = [0, 1, 2].map((i) => Math.round(C[i] + (255 - C[i]) * 0.46)).join(',');
+    const weiss = [0, 1, 2].map((i) => Math.round(C[i] + (255 - C[i]) * 0.88)).join(',');
+    let nh = 0, np = 0;
+    for (let i = 0; i < (kern && kern.ok ? 0 : N); i++) {
+      const x1 = PX[i] * cy + PZ[i] * sy, z1 = -PX[i] * sy + PZ[i] * cy;
+      const y2 = PY[i] * cxr - z1 * sxr, z2 = PY[i] * sxr + z1 * cxr;
+      let sum = 0, warm = 0;
+      for (let f = 0; f < nf; f++) {
+        const F = FELD[f]; const d = x1 * F.x + y2 * F.y + z2 * F.z;
+        if (d <= F.lo || d >= F.hi) continue;
+        const t = (2 - 2 * d - F.u) * F.iw, g = 1 - t * t, gg = g * g;
+        sum += F.a * gg; warm += F.a * gg * gg;
       }
+      let m = atmung; if (sum > 0) { const q = sum / SMAX; m += sum / Math.sqrt(1 + q * q); }
+      const x = x1 * m, y = y2 * m, z = z2 * m;
+      const k = CAM / (CAM + z) * zoom, sx = CX + x * R * k, sy2 = CY + y * R * k;
+      const vorne = z2 < 0 ? 1 : 0, vorn = (1 - z) * 0.5, rand = 1 - Math.abs(z), r2 = rand * rand;
+      let a = vorne ? 0.075 + 0.30 * vorn * vorn + 0.30 * r2 * r2 : 0.022 + 0.060 * r2;
+      if (warm > 0.005) { a += warm * 1.0; if (vorne && nh < HMAX) { HX[nh] = sx; HY[nh] = sy2; HA[nh] = Math.min(0.34, warm * 2.4); HK[nh] = k; nh++; } }
+      let lv = (a * LV) | 0; if (lv > LV - 1) lv = LV - 1; else if (lv < 0) lv = 0;
+      TL[np] = vorne * LV + lv; TX[np] = sx; TY[np] = sy2; TS[np] = (vorne ? 1.0 : 0.8) * k; np++;
+    }
+    ZAHL.fill(0);
+    for (let i = 0; i < np; i++) ZAHL[TL[i]]++;
+    for (let t = 0, acc = 0; t < TOPF; t++) { ANF[t] = acc; POS[t] = acc; acc += ZAHL[t]; }
+    for (let i = 0; i < np; i++) { const p = POS[TL[i]]++; OX[p] = TX[i]; OY[p] = TY[i]; OS[p] = TS[i]; }
+    for (let t = 0; t < TOPF; t++) {                       // hintere Hälfte zuerst, dann die vordere
+      const n = ZAHL[t]; if (!n) continue;
+      ctx.fillStyle = t < LV ? `rgb(${C})` : `rgb(${hell})`;
+      ctx.globalAlpha = ((t % LV) + 0.5) / LV;
+      for (let j = ANF[t], e = ANF[t] + n; j < e; j++) { const g = OS[j]; ctx.fillRect(OX[j] - g * 0.5, OY[j] - g * 0.5, g, g); }
     }
     ctx.globalAlpha = 1;
-    // Pakete
+    // Glanz auf dem Wellenkamm
+    if (nh) {
+      ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = `rgb(${weiss})`;
+      for (let j = 0; j < nh; j++) { ctx.globalAlpha = HA[j]; const g = 1.3 * HK[j]; ctx.fillRect(HX[j] - g * 0.5, HY[j] - g * 0.5, g, g); }
+      ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
+    }
+
+    // Partikel: ein feiner, dichter Strom. Die Spuren werden nach Alter gebündelt gezeichnet –
+    // sonst kostet jeder einzelne Strich mehr als die ganze Kugel.
     ctx.globalCompositeOperation = 'lighter';
     ctx.lineCap = 'round';
-    for (const p of teile) {
-      if (!p.s) continue; const col = p.f ? FEHLER : C, r = 1.35 * p.g * (p.s[2] || 1), L = p.spur.length;
-      for (let j = 1; j < L; j++) { const A0 = p.spur[j - 1], B0 = p.spur[j], f = 1 - j / L;
-        ctx.strokeStyle = `rgba(${col},${0.55 * f * f})`; ctx.lineWidth = r * 1.6 * f + 0.3; ctx.beginPath(); ctx.moveTo(A0[0], A0[1]); ctx.lineTo(B0[0], B0[1]); ctx.stroke(); }
-      ctx.fillStyle = `rgba(${col},.16)`; ctx.beginPath(); ctx.arc(p.s[0], p.s[1], r * 3.4, 0, 7); ctx.fill();
-      ctx.fillStyle = p.ph >= 2 ? 'rgba(255,255,255,.96)' : `rgba(${col.map((c) => Math.min(255, c + 70))},.96)`; ctx.beginPath(); ctx.arc(p.s[0], p.s[1], r, 0, 7); ctx.fill();
+    const STUFE = [[0.60, 1.2], [0.34, 0.9], [0.17, 0.6], [0.07, 0.4]];
+    for (let st = 0; st < 4; st++) {
+      const al = STUFE[st][0], br = STUFE[st][1], a0 = st * 3;
+      for (let blass = 0; blass < 2; blass++) {
+        ctx.strokeStyle = `rgba(${C},${al * (blass ? 0.3 : 1)})`; ctx.lineWidth = br;
+        ctx.beginPath(); let was = false;
+        for (const p of teile) {
+          if (!p.s || p.f || p.o < 0.03 || (p.o < 0.6 ? 1 : 0) !== blass) continue;
+          const b = Math.min(p.spur.length - 1, a0 + 3);
+          for (let j = a0 + 1; j <= b; j++) { const A0 = p.spur[j - 1], B0 = p.spur[j]; ctx.moveTo(A0[0], A0[1]); ctx.lineTo(B0[0], B0[1]); was = true; }
+        }
+        if (was) ctx.stroke();
+      }
     }
-    // Lichtringe
-    for (const w of wellen) { ctx.strokeStyle = `rgba(${C},${0.5 * Math.max(0, w.a)})`; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(w.x, w.y, w.r, 0, 7); ctx.stroke(); }
+    const kopfF = C.map((c) => Math.min(255, c + 80));
+    for (let blass = 0; blass < 2; blass++) {
+      ctx.fillStyle = `rgba(${kopfF},${blass ? 0.3 : 0.95})`;
+      for (const p of teile) {
+        if (!p.s || p.f || p.o < 0.03 || (p.o < 0.6 ? 1 : 0) !== blass) continue;
+        const r = (p.ph >= 2 ? 1.0 : 0.88) * p.g * (p.s[2] || 1); ctx.fillRect(p.s[0] - r, p.s[1] - r, r + r, r + r);
+      }
+    }
+    for (const p of teile) {   // große Pakete (echte Daten) bekommen einen weichen Schein
+      if (!p.s || p.g < 1.2 || p.o < 0.3) continue; const r = 3.4 * (p.s[2] || 1);
+      ctx.fillStyle = `rgba(${p.f ? FEHLER : C},${0.17 * p.o})`; ctx.beginPath(); ctx.arc(p.s[0], p.s[1], r, 0, 7); ctx.fill();
+    }
+    for (const p of teile) {   // Fehlerpakete: violett, selten
+      if (!p.s || !p.f || p.o < 0.03) continue; const r = 1.2 * p.g * (p.s[2] || 1), L = p.spur.length;
+      ctx.strokeStyle = `rgba(${FEHLER},${0.4 * p.o})`; ctx.lineWidth = 0.9; ctx.beginPath();
+      for (let j = 1; j < L; j++) { ctx.moveTo(p.spur[j - 1][0], p.spur[j - 1][1]); ctx.lineTo(p.spur[j][0], p.spur[j][1]); }
+      ctx.stroke();
+      ctx.fillStyle = `rgba(${FEHLER.map((c) => Math.min(255, c + 60))},${0.95 * p.o})`; ctx.fillRect(p.s[0] - r, p.s[1] - r, r + r, r + r);
+    }
+    // Lichtblitz am Durchstoßpunkt
+    for (const w of wellen) { ctx.strokeStyle = `rgba(${weiss},${0.5 * Math.max(0, w.a)})`; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(w.x, w.y, w.r, 0, 7); ctx.stroke(); }
     ctx.globalCompositeOperation = 'source-over';
   }
 
-  let last = performance.now(), gemalt = 0, fehlerT = 0;
+  let last = performance.now(), gemalt = 0, fehlerT = 0, mess = 0, gezaehlt = 0;
   function bild(now) {
     // nie dauerhaft stehen bleiben: Fehler melden (höchstens alle 5 s), nächstes Bild trotzdem anfordern
     try {
       const dt = Math.min(0.05, (now - last) / 1000); last = now;
-      if (!document.hidden && (!ruhig || now - gemalt > 250)) { gemalt = now; schritt(ruhig ? 0 : dt); zeichnen(now); } // ruhig: ≤ 4 Bilder/s, steht still
+      if (!document.hidden && (!ruhig || now - gemalt > 250)) {
+        gemalt = now; schritt(ruhig ? 0 : dt); zeichnen(now);                     // ruhig: ≤ 4 Bilder/s, steht still
+        // kommt der Rechner nicht mit, die Wolke eine Stufe ausdünnen (und zurück, wenn wieder Luft ist)
+        mess += (performance.now() - now - mess) * 0.04;
+        if (++gezaehlt > 110) { gezaehlt = 0; const alt = stufe;
+          if (mess > 19 && stufe < 3) stufe++; else if (mess < 8.5 && stufe > 0) stufe--;
+          if (stufe !== alt) { wolkeStufe(); mess = 12; } }
+      }
     } catch (e) { if (now - fehlerT > 5000) { fehlerT = now; console.error('Brain-Kern:', e); } }
     requestAnimationFrame(bild);
   }

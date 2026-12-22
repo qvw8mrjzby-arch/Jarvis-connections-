@@ -150,7 +150,8 @@ const TEXT={ruht:'wartet auf die nächste Aufgabe',hoert:'das Mikrofon ist an',d
 const zeigeZustand=(z,o={})=>{if(!TEXT[z])return;kern?.zustand(z,o);$('zname').textContent=JarvisKern.NAMEN[z]+(o.pct!=null?` · ${Math.round(o.pct)} %`:'');$('ztext').textContent=o.text||TEXT[z];document.querySelectorAll('#proben button').forEach(b=>b.classList.toggle('an',b.dataset.z===z));if(ruhig)ueber()};
 $('proben').innerHTML=Object.keys(TEXT).map(z=>`<button data-z="${z}">${JarvisKern.NAMEN[z]}</button>`).join('');let probeT=0;
 $('proben').onclick=e=>{const z=e.target.dataset.z;if(!z)return;clearInterval(probeT);probeT=0;let p=0;zeigeZustand(z,z==='arbeitet'?{pct:0,text:'Probelauf der Animation'}:{text:'Probelauf der Animation'});if(z==='arbeitet')probeT=setInterval(()=>{p+=2;if(p>100){clearInterval(probeT);probeT=0;zeigeZustand('fertig',{text:'Probelauf der Animation'});setTimeout(()=>!probeT&&liveZeigen(),4500);return}zeigeZustand('arbeitet',{pct:p,text:'Probelauf der Animation'})},130)};
-if(new URLSearchParams(location.search).get('hud')==='1')$('probenbox').hidden=true;
+const IMHUD=window.IMHUD===true||new URLSearchParams(location.search).get('hud')==='1';if(IMHUD)$('probenbox').hidden=true;
+if(IMHUD)document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;e.preventDefault();document.querySelector(a.getAttribute('href'))?.scrollIntoView({behavior:ruhig?'auto':'smooth'})});   // im HUD gibt es keine eigene Adresse für Sprungmarken
 
 /* ---------- Live-Meldungen: aus dem HUD (postMessage / BroadcastChannel) oder aus der Seite (db „live“) ---------- */
 let meldungen=[];const Z={arbeitet:'arbeitet',denkt:'denkt',fertig:'fertig',fehler:'fehler',spricht:'spricht',hoert:'hoert',ruht:'ruht'};
@@ -223,7 +224,7 @@ setInterval(()=>{jetzt();uploads();if(!probeT)liveZeigen()},30000);
 const navIO=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting)document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('an',a.hash==='#'+e.target.id))},{rootMargin:'-35% 0px -60% 0px'});document.querySelectorAll('main>section').forEach(s=>navIO.observe(s));
 
 /* Im HUD: alle 5 Minuten den frischen Stand holen, den zentrale_daten.py schreibt */
-if(/^(127\.0\.0\.1|localhost)$/.test(location.hostname))setInterval(async()=>{try{const r=await fetch('stand.js?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const t=await r.text();S=JSON.parse(t.slice(t.indexOf('=')+1).trim().replace(/;$/,''));alles()}catch{}},3e5);
+if(IMHUD||/^(127\.0\.0\.1|localhost)$/.test(location.hostname))setInterval(async()=>{try{const r=await fetch((window.STANDORT||'stand.js')+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const t=await r.text();S=JSON.parse(t.slice(t.indexOf('=')+1).trim().replace(/;$/,''));alles()}catch{}},3e5);
 
 /* Als App (GitHub Pages) oder im HUD: Kurse, Termine, News und Systemstatus direkt aus den eigenen Repos, auch wenn der PC aus ist */
 const draussen=location.protocol==='https:'&&!window.claude?.use&&/\.github\.io$/.test(location.hostname)||/^(127\.0\.0\.1|localhost)$/.test(location.hostname);
@@ -231,7 +232,9 @@ const RAW='https://raw.githubusercontent.com/qvw8mrjzby-arch/',jh=async u=>{cons
 const kurse=async()=>{const E=RAW+'edge-lab-replay/HEAD/data/';await Promise.allSettled([...S.maerkte.map(async m=>{const d=await jh(E+'markets/'+encodeURIComponent(m.sym)+'.json');if(d.meta.time>=m.zeit){m.zeit=d.meta.time;m.preis=d.meta.price;m.d=d.d1.filter(x=>x[4]!=null).slice(-260).map(x=>[x[0],x[4]])}}),jh(E+'calendar.json').then(d=>{S.termine=d.events.filter(e=>e.impact==='High'||e.impact==='Medium')}),jh(E+'news.json').then(d=>{S.news=d.items.slice(0,12)}),jh(RAW+'Visual-Netz-/HEAD/system/status.json').then(d=>{S.system=d})]);alles()};
 if(draussen){kurse();setInterval(()=>{if(!document.hidden)kurse()},6e5)}
 
-const V=window.VERBINDUNG;if(V&&draussen&&new URLSearchParams(location.search).get('hud')!=='1'){
+const V=window.VERBINDUNG;if(V&&draussen&&!IMHUD){
+/* Gerät meldet sich, solange die App offen ist: so weiß der Brain-Kern am PC, ob Handy und iPad verbunden sind */
+const GER=/iPad/.test(navigator.userAgent)||/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1?'ipad':'handy',daSein=()=>{if(!document.hidden&&V.an())V.schreiben('geraet:'+GER,{an:true}).catch(()=>{})};daSein();setInterval(daSein,45e3);document.addEventListener('visibilitychange',daSein);
 $('reden').hidden=false;let pcZeit=0,letzteAntwort=merk.get('zentrale.antwort',0),warten=0,vsig='';const ton=new Audio(),sag=t=>{$('lmeldung').textContent=t};
 const STUMM='data:audio/wav;base64,UklGRigAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQQAAACAgICA';const entsperren=()=>{if(ton.dataset.ok)return;ton.dataset.ok=1;ton.src=STUMM;ton.play().catch(()=>{delete ton.dataset.ok})};
 ton.onended=ton.onpause=()=>liveZeigen();const abspielen=async id=>{try{const a=await V.ton(id);if(!a||!/^[A-Za-z0-9+/=]+$/.test(a))return false;ton.src='data:audio/mpeg;base64,'+a;await ton.play();zeigeZustand('spricht',{text:'antwortet dir'});return true}catch{return false}};

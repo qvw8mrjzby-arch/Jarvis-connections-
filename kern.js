@@ -31,7 +31,7 @@
   attribute vec3 aP; attribute vec4 aD; // aD: Art (0 Kugel, 1 Ring, 2 Strom), Zufall, Zufall, Ringnummer
   uniform vec2 uRes,uC,uRot; uniform float uDpr,uR,uZoom,uT,uSpin,uRing,uFlow;
   uniform float uAmp,uFreq,uTwist,uBand,uStrom,uRicht,uForm,uPegel,uSchock,uKorn,uExtra;
-  uniform vec4 uW[8];
+  uniform vec4 uW[8]; uniform vec4 uBe[16]; uniform vec2 uBb[16]; // Beulen: Richtung+Ringlage, 1/Breite+Höhe
   varying float vA; varying float vH;
   ${RAUSCHEN}
   void main(){
@@ -58,6 +58,8 @@
     }
     float ay=uRot.y+uSpin*(aD.x<.5?1.:.4),cy=cos(ay),sy=sin(ay),cx=cos(uRot.x),sx=sin(uRot.x);
     p=vec3(p.x*cy+p.z*sy,p.y,-p.x*sy+p.z*cy); p=vec3(p.x,p.y*cx-p.z*sx,p.y*sx+p.z*cx);
+    if(aD.x<.5){ vec3 e=normalize(p); float su=0.,wa=0.; for(int i=0;i<16;i++){ if(uBb[i].y>0.){ float t=(2.-2.*dot(e,uBe[i].xyz)-uBe[i].w)*uBb[i].x, g=max(0.,1.-t*t); g*=g; su+=uBb[i].y*g; wa+=uBb[i].y*g*g; } }
+      if(su>0.){ float q=su/.13; p*=1.+su/sqrt(1.+q*q); h+=wa*7.; gr+=wa*5.; } }
     float k=3.2/(3.2+p.z)*uZoom; vec2 s=uC+p.xy*uR*k;
     if(aD.x<.5){
       float v=(1.-p.z)*.5,rd=max(0.,1.-abs(p.z));
@@ -92,7 +94,7 @@
       this.ruhig = matchMedia('(prefers-reduced-motion: reduce)').matches;
       this.name = 'ruht'; this.w = Object.assign({}, ZUSTAND.ruht); this.pct = null; this.peg = 0; this.pegZiel = null;
       this.rgb = [242, 186, 60]; this.col = this.rgb.slice(); this.t = 0; this.spin = 0; this.ringT = 0; this.flow = 0; this.uhr = 0;
-      this.schock = 0; this.puls = 0; this.rot = [-.32, 0]; this.zoom = 1; this.wellen = []; this.cx = this.cy = this.r = null;
+      this.schock = 0; this.puls = 0; this.rot = [-.32, 0]; this.zoom = 1; this.wellen = []; this.beulen = []; this.anzahl = 1; this.cx = this.cy = this.r = null;
       const gl = this.gl = cv.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: false, powerPreference: 'high-performance' });
       this.ok = !!gl; if (!gl) return;
       this.aufbauen(); if (this.o.fuellen) { this.ro = new ResizeObserver(() => this.groesse()); this.ro.observe(cv.parentElement || cv); this.groesse(); }
@@ -108,7 +110,7 @@
       const N = this.o.punkte, RI = this.o.extra ? 2400 : 0, S = this.o.extra ? 1500 : 0, M = N + RI + S, d = new Float32Array(M * 7); let j = 0;
       const kugel = (i, n) => { const y = 1 - (i + .5) / n * 2, r = Math.sqrt(1 - y * y), t = i * 2.399963; return [Math.cos(t) * r, y, Math.sin(t) * r]; };
       const rein = (p, art, nr) => { d.set([p[0], p[1], p[2], art, Math.random(), Math.random(), nr], j); j += 7; };
-      for (let i = 0; i < N; i++) rein(kugel(i, N), 0, 0);
+      for (let i = 0; i < N; i++) { const p = kugel(i, N).map((v) => v + (Math.random() - .5) * 4.2 / Math.sqrt(N)), l = Math.hypot(...p); rein(p.map((v) => v / l), 0, 0); } // leicht verstreut, sonst sieht man Punktreihen
       for (let i = 0; i < RI; i++) rein([Math.random() * 6.2832, (Math.random() - .5) * 2, 0], 1, i % 3);
       for (let i = 0; i < S; i++) rein(kugel(i, S), 2, 0);
       this.M = M; this.vb = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, this.vb); gl.bufferData(gl.ARRAY_BUFFER, d, gl.STATIC_DRAW);
@@ -153,6 +155,7 @@
       s2(P, 'uRot', ...this.rot); s1(P, 'uDpr', this.dpr); s1(P, 'uSpin', this.spin); s1(P, 'uRing', this.ringT); s1(P, 'uFlow', this.flow); s1(P, 'uAmp', w.amp); s1(P, 'uFreq', w.freq); s1(P, 'uTwist', w.twist);
       s1(P, 'uBand', w.band); s1(P, 'uStrom', w.strom); s1(P, 'uRicht', w.richt); s1(P, 'uPegel', this.peg); s1(P, 'uKorn', Math.max(.62, Math.min(1.25, R / 210))); s1(P, 'uExtra', this.o.extra);
       const ww = new Float32Array(32); this.wellen.slice(-8).forEach((x, i) => ww.set([x.x, x.y, x.r, x.a], i * 4)); if (P.u.uW) gl.uniform4fv(P.u.uW, ww);
+      const be = new Float32Array(64), bb = new Float32Array(32); this.beulen.slice(0, 16).forEach((f, i) => { be.set([f.x, f.y, f.z, f.u], i * 4); bb.set([f.iw, f.a], i * 2); }); if (P.u.uBe) { gl.uniform4fv(P.u.uBe, be); gl.uniform2fv(P.u.uBb, bb); }
       gl.drawArrays(gl.POINTS, 0, this.M); gl.disableVertexAttribArray(a); gl.disableVertexAttribArray(b);
     }
     /* Feine Instrumenten-Ringe um den Kern (2D, gestochen scharf): Skala, laufende Segmente, Fortschritt */

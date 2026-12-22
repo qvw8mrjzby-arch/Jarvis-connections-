@@ -217,6 +217,15 @@
    "reichweite30": 597,
    "beitraege": 35,
    "stand": "2026-12-22T12:47:00+00:00"
+  },
+  {
+   "id": "tiktok",
+   "name": "@faith_aesthetic05",
+   "plattform": "TikTok",
+   "link": "https://www.tiktok.com/@faith_aesthetic05",
+   "follower": 200,
+   "beitraege": 80,
+   "stand": "2026-12-22T16:51:11+00:00"
   }
  ],
  "uploads": [
@@ -227,10 +236,7 @@
    "rhythmus": "täglich 18:00",
    "status": "laeuft",
    "termine": [
-    "2026-12-22T18:00:00+01:00"
-   ],
-   "quelle": "vidIQ, 22.12.",
-   "bereit": [
+    "2026-12-22T18:00:00+01:00",
     "2026-12-23T18:00:00+01:00",
     "2026-12-24T18:00:00+01:00",
     "2026-12-25T18:00:00+01:00",
@@ -238,7 +244,8 @@
     "2026-12-27T18:00:00+01:00",
     "2026-12-28T18:00:00+01:00",
     "2026-12-29T18:00:00+01:00"
-   ]
+   ],
+   "quelle": "vidIQ, 22.12."
   },
   {
    "id": "ki",
@@ -292,7 +299,7 @@
    "kanal": "nexora",
    "konto": "Nexora",
    "zeit": "2026-12-23T18:00:00+01:00",
-   "reihe": "Reihe E: Alltag im Betrieb",
+   "reihe": "Serie G: Alltag im Betrieb",
    "thema": "Feiertage",
    "caption": "Über Weihnachten geschlossen, aber online steht „geöffnet“? Einmal ändern, und Website, Google und Social Media zeigen dasselbe. Hast du deine Zeiten schon geprüft? (Demo-Beispiel)\n#öffnungszeiten #betriebsferien #handwerk #kleinunternehmen #nexorasystems"
   },
@@ -301,7 +308,7 @@
    "kanal": "nexora",
    "konto": "Nexora",
    "zeit": "2026-12-24T18:00:00+01:00",
-   "reihe": "Reihe E: Alltag im Betrieb",
+   "reihe": "Serie G: Alltag im Betrieb",
    "thema": "Angebote",
    "caption": "Angebot raus, und dann Funkstille? Ein fester Ablauf bereitet nach drei Tagen eine freundliche Erinnerung vor. Du gibst nur noch frei. (Demo-Beispiel)\n#angebote #handwerk #automatisierung #kleinunternehmen #nexorasystems"
   },
@@ -310,7 +317,7 @@
    "kanal": "nexora",
    "konto": "Nexora",
    "zeit": "2026-12-25T18:00:00+01:00",
-   "reihe": "Reihe E: Alltag im Betrieb",
+   "reihe": "Serie G: Alltag im Betrieb",
    "thema": "Bewerbung",
    "caption": "14 Pflichtfelder am Handy? Es geht auch mit drei Fragen und ohne Lebenslauf. Du rufst einfach zurück. (Demo-Beispiel)\n#mitarbeiterfinden #handwerk #bewerbung #ausbildung #nexorasystems"
   },
@@ -319,7 +326,7 @@
    "kanal": "nexora",
    "konto": "Nexora",
    "zeit": "2026-12-26T18:00:00+01:00",
-   "reihe": "Reihe E: Alltag im Betrieb",
+   "reihe": "Serie G: Alltag im Betrieb",
    "thema": "Erreichbar",
    "caption": "Du stehst auf der Leiter, das Handy klingelt. Nach einem verpassten Anruf geht automatisch eine Nachricht raus, und du rufst zurück, wenn es passt. (Demo-Beispiel)\n#handwerk #erreichbarkeit #kundenservice #automatisierung #nexorasystems"
   },
@@ -328,7 +335,7 @@
    "kanal": "nexora",
    "konto": "Nexora",
    "zeit": "2026-12-27T18:00:00+01:00",
-   "reihe": "Reihe E: Alltag im Betrieb",
+   "reihe": "Serie G: Alltag im Betrieb",
    "thema": "Redesign",
    "caption": "Gleicher Betrieb, gleicher Inhalt. Welcher Seite würdest du vertrauen? Schreib A für alt oder B für neu. (Demo-Beispiel)\n#webdesign #vorhernachher #websiteredesign #handwerk #nexorasystems"
   },
@@ -337,7 +344,7 @@
    "kanal": "nexora",
    "konto": "Nexora",
    "zeit": "2026-12-28T18:00:00+01:00",
-   "reihe": "Reihe E: Alltag im Betrieb",
+   "reihe": "Serie G: Alltag im Betrieb",
    "thema": "Selbsttest",
    "caption": "Öffne deine Website am Handy und zähl bis drei. Siehst du, was du machst, wo du bist und wie man dich anruft? Speicher dir den Test.\n#websitecheck #webdesign #selbstständig #kleinunternehmen #nexorasystems"
   },
@@ -346,7 +353,7 @@
    "kanal": "nexora",
    "konto": "Nexora",
    "zeit": "2026-12-29T18:00:00+01:00",
-   "reihe": "Reihe E: Alltag im Betrieb",
+   "reihe": "Serie G: Alltag im Betrieb",
    "thema": "Zeit",
    "caption": "20 Minuten am Tag sind 80 Stunden im Jahr (5 Tage, 48 Wochen). Welche Aufgabe würdest du als Erstes abgeben? (Beispielrechnung)\n#zeitmanagement #automatisierung #büroalltag #selbstständig #nexorasystems"
   }

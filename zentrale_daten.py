@@ -54,6 +54,26 @@ def youtube(kanaele, key):
         k["verlauf"] = [v for v in k.get("verlauf", []) if v[0] != heute][-60:] + [[heute, k["views"], k["follower"]]]
 
 
+def vom_pc(basis):
+    """Am PC: Follower aus dem HUD (tools/social-live.json) und die geplanten Soldier-of-God-Shorts dazunehmen."""
+    jarvis = HIER.parent.parent
+    d = json.loads((jarvis / "tools" / "social-live.json").read_text(encoding="utf-8"))
+    heute = datetime.now().strftime("%Y-%m-%d")
+    for kid, name in (("faith", "instagram"), ("nexora", "instagram_nexora"), ("tiktok", "tiktok")):
+        q = d.get(name) or {}
+        for k in basis["kanaele"]:
+            if k["id"] == kid and q.get("follower") is not None:
+                k["follower"] = q["follower"]
+                k["beitraege"] = q.get("beitraege") or q.get("videos") or k.get("beitraege")
+                k["stand"] = datetime.fromisoformat(q["stand"]).astimezone().isoformat(timespec="seconds")
+    st = jarvis.parent / "soldier-of-god-shorts" / "state.json"
+    if st.exists():
+        termine = sorted(x["geplant_fuer"] for x in json.loads(st.read_text(encoding="utf-8"))["shorts"] if x.get("geplant_fuer"))
+        for u in basis["uploads"]:
+            if u["id"] == "sog" and termine:
+                u.update(termine=[t for t in termine if t[:10] >= heute[:8] + "01"][-60:], status="laeuft", quelle="Shorts-Automatik auf dem PC")
+
+
 def lauf():
     kpfad = HIER / "kanaele.json"
     basis = json.loads(kpfad.read_text(encoding="utf-8"))
@@ -64,15 +84,18 @@ def lauf():
     if key:
         versuch(lambda: youtube(basis["kanaele"], key), None)
         tmp = kpfad.with_suffix(".tmp"); tmp.write_text(json.dumps(basis, ensure_ascii=False, indent=1), encoding="utf-8"); tmp.replace(kpfad)
+    if (HIER.parent / "modules").is_dir():
+        versuch(lambda: vom_pc(basis), None)
     altm = {m["sym"]: m for m in alt.get("maerkte", [])}
     stand = {**basis, "erstellt": datetime.now(timezone.utc).isoformat(timespec="seconds"),
              "maerkte": [m for s, n in MARKT if (m := versuch(lambda: markt(s, n), altm.get(s)))],
              "termine": versuch(lambda: [e for e in hole(f"{EL}/calendar.json")["events"] if e["impact"] in ("High", "Medium")], alt.get("termine", [])),
              "news": versuch(lambda: [{k: n[k] for k in ("title", "url", "t", "src")} for n in hole(f"{EL}/news.json")["items"][:12]], alt.get("news", [])),
              "system": versuch(lambda: hole(STATUS), alt.get("system"))}
-    tmp = HIER / "stand.tmp"
-    tmp.write_text("window.STAND=" + json.dumps(stand, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/") + ";\n", encoding="utf-8")
-    tmp.replace(HIER / "stand.js")
+    text = "window.STAND=" + json.dumps(stand, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/") + ";\n"
+    orte = [HIER / "stand.js"] + ([HIER.parent / "modules" / "zentrale-stand.js"] if (HIER.parent / "modules").is_dir() else [])
+    for ort in orte:
+        tmp = ort.with_suffix(".tmp"); tmp.write_text(text, encoding="utf-8"); tmp.replace(ort)
     print("stand.js geschrieben", datetime.now().strftime("%H:%M"), "·", len(stand["maerkte"]), "Märkte")
 
 

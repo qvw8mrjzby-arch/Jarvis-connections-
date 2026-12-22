@@ -1,5 +1,7 @@
 # Jarvis Zentrale: Einbau ins HUD am PC
 
+**Stand 22.12.2026, 18:20:** Eingebaut. Der HUD-Server blieb unverändert, alles läuft als Modul: `modules/kern3d.js` (Kern-Grafik), `jarviskern.js` (= `kern.js`), `zentrale.js` (Reiter), `leitung.js` (Zustände weitergeben), `zentrale-stand.js` (Daten). Die Python-Dateien liegen in `hud\zentrale\`, gestartet über `Zentrale starten.bat`. Offen: Eliano meldet sich dort einmal an. Die Schritte unten sind der ursprüngliche Plan.
+
 Vorbereitet am 22.12.2026, während der PC aus war. Der HUD-Code (`C:\Users\Elian\jarvis\hud`) war dabei nicht einsehbar, deshalb zuerst lesen, dann einbauen.
 
 ## Dateien
